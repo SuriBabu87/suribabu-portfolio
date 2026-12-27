@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suri Babu Manikala — ML Engineer &amp; Full-Stack Developer</title>
+  <meta name="description" content="Interactive portfolio of Suri Babu Manikala — B.Tech in Machine Learning student building real-time computer vision, NLP tools, and full-stack web applications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Suri Babu Manikala Home">
+        <span class="brand-mark">SB</span>
+        <span class="brand-meta">
+          <span>Suri Babu</span>
+          <span class="brand-sub">ML &amp; Full-Stack</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#credentials" class="nav-link">Credentials</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="cmd-open-btn" title="Quick actions (Ctrl+K)" aria-label="Open command palette">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" title="Toggle light/dark mode" aria-label="Toggle color theme">
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="btn btn-primary btn-sm" id="nav-resume-btn">Resume</button>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-row">
+              <span class="status-pill"><span class="pulse-dot"></span> Open to Internships &amp; ML Roles</span>
+              <span class="clock-pill" id="live-clock">Mylavaram, IN · --:--:-- IST</span>
+            </div>
+
+            <h1 class="hero-title">
+              Suri Babu <br />
+              <span class="gradient-text">Manikala</span>
+            </h1>
+
+            <div class="hero-role" aria-live="polite">
+              <span id="typed-role">B.Tech in Machine Learning Student</span>
+              <span class="cursor-blink" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero-summary">
+              Aspiring ML engineer and full-stack developer at Lakireddy Balireddy College of Engineering (2023–2027), building real-time computer vision pipelines, NLP productivity tools, and clean web applications.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">
+                Explore Live Demos
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <button class="btn btn-secondary" id="hero-resume-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8m8 4H8m2-8H8"/></svg>
+                Interactive Resume
+              </button>
+              <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+            </div>
+
+            <div class="hero-socials">
+              <a href="https://github.com/SuriBabu87" target="_blank" rel="noopener noreferrer" class="social-chip">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                SuriBabu87
+              </a>
+              <a href="https://www.linkedin.com/search/results/all/?keywords=SuriBabu%20Manikala" target="_blank" rel="noopener noreferrer" class="social-chip" title="Update href with your exact LinkedIn profile URL">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                LinkedIn
+              </a>
+              <button class="social-chip" data-copy="suri.23761a4229@gmail.com" data-label="Email">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                Copy Email
+              </button>
+              <button class="social-chip" data-copy="+91 9949910882" data-label="Phone">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +91 9949910882
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Profile Card -->
+          <aside class="hero-panel" aria-label="Developer profile snapshot">
+            <div class="panel-topbar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="panel-filename">suri_profile.py</span>
+            </div>
+
+            <pre class="profile-code"><code><span class="code-key">profile</span> <span class="code-punct">=</span> <span class="code-punct">{</span>
+  <span class="code-key">"name"</span><span class="code-punct">:</span> <span class="code-str">"Suri Babu Manikala"</span><span class="code-punct">,</span>
+  <span class="code-key">"degree"</span><span class="code-punct">:</span> <span class="code-str">"B.Tech in Machine Learning"</span><span class="code-punct">,</span>
+  <span class="code-key">"college"</span><span class="code-punct">:</span> <span class="code-str">"LBRCE, Mylavaram"</span><span class="code-punct">,</span>
+  <span class="code-key">"cgpa"</span><span class="code-punct">:</span> <span class="code-num">7.87</span><span class="code-punct">,</span>
+  <span class="code-key">"focus"</span><span class="code-punct">:</span> <span class="code-punct">[</span><span class="code-str">"Computer Vision"</span><span class="code-punct">,</span> <span class="code-str">"NLP"</span><span class="code-punct">,</span> <span class="code-str">"Web Dev"</span><span class="code-punct">],</span>
+  <span class="code-key">"internship"</span><span class="code-punct">:</span> <span class="code-str">"SkillDzire (ML)"</span><span class="code-punct">,</span>
+  <span class="code-key">"status"</span><span class="code-punct">:</span> <span class="code-str">"Ready to build"</span>
+<span class="code-punct">}</span></code></pre>
+
+            <div class="panel-quick-actions">
+              <button class="mini-demo-btn" data-open-modal="emotion-modal">
+                <span class="mini-demo-label">● Try Live Demo</span>
+                <span class="mini-demo-title">Emotion Detection Studio</span>
+              </button>
+              <button class="mini-demo-btn" data-open-modal="curio-modal">
+                <span class="mini-demo-label">● Working NLP Tool</span>
+                <span class="mini-demo-title">CurioQuiz MCQ Generator</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Animated Metrics Strip -->
+        <div class="metrics-strip reveal">
+          <div class="metric-card">
+            <div class="metric-value"><span data-count="7.87" data-decimals="2">7.87</span></div>
+            <div class="metric-label">Current B.Tech CGPA</div>
+            <div class="metric-sub">LBRCE · 2023 – 2027</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value"><span data-count="92" data-suffix="%">92%</span></div>
+            <div class="metric-label">Emotion Detection Accuracy</div>
+            <div class="metric-sub">CNN–RNN on FER2013</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value"><span data-count="90" data-suffix="%">90%</span></div>
+            <div class="metric-label">MCQ Question Relevance</div>
+            <div class="metric-sub">CurioQuiz · NLTK / spaCy</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value"><span data-count="200" data-suffix="%">200%</span></div>
+            <div class="metric-label">Educator Efficiency Gain</div>
+            <div class="metric-sub">Automated MCQ Generation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 · About Me</span>
+          <h2 class="section-title">Turning ML fundamentals into practical, real-time applications.</h2>
+          <p class="section-desc">Focused on combining machine learning models with clean web interfaces so people can actually use them.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card reveal">
+            <h3>Career Objective</h3>
+            <blockquote class="quote-block">
+              “To obtain a challenging position at a recognised firm where I may grow my knowledge, abilities, and learnings. Find a responsible job opportunity where I can put my learning and skills to good use while contributing to the company’s success.”
+            </blockquote>
+            <dl class="info-list">
+              <div class="info-item">
+                <dt>Institution</dt>
+                <dd>Lakireddy Balireddy College of Engineering</dd>
+              </div>
+              <div class="info-item">
+                <dt>Location</dt>
+                <dd>Mylavaram, Andhra Pradesh</dd>
+              </div>
+              <div class="info-item">
+                <dt>Graduation</dt>
+                <dd>2027 (B.Tech ML)</dd>
+              </div>
+              <div class="info-item">
+                <dt>Recent Experience</dt>
+                <dd>ML Virtual Intern · SkillDzire</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="card reveal">
+            <h3>Core Focus Areas</h3>
+            <div class="focus-pills">
+              <div class="focus-row">
+                <div class="focus-icon">◎</div>
+                <div>
+                  <strong>Computer Vision &amp; Deep Learning</strong>
+                  <p>Built real-time facial emotion detection with OpenCV, TensorFlow, CNN, and RNN architectures trained on FER2013.</p>
+                </div>
+              </div>
+              <div class="focus-row">
+                <div class="focus-icon blue">✦</div>
+                <div>
+                  <strong>Natural Language Processing</strong>
+                  <p>Designed CurioQuiz using NLTK/spaCy for keyword extraction, distractor generation, and automated question framing.</p>
+                </div>
+              </div>
+              <div class="focus-row">
+                <div class="focus-icon amber">⌘</div>
+                <div>
+                  <strong>Full-Stack Web Development</strong>
+                  <p>Hands-on with HTML, CSS, JavaScript, React, Node.js, Express.js, MySQL, and MongoDB to deploy ML ideas cleanly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 · Featured Projects</span>
+          <h2 class="section-title">Interactive work you can click, test, and run right now.</h2>
+          <p class="section-desc">Both projects include live interactive studios directly inside this portfolio so you can experience the workflow firsthand.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Emotion Detection System -->
+          <article class="project-card reveal">
+            <div class="project-visual emotion">
+              <div class="visual-top">
+                <span class="live-badge">● Live Webcam / Sim Demo</span>
+                <span class="project-index">PROJECT 01</span>
+              </div>
+              <div class="visual-preview">
+                <div class="emotion-bars-mini" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="visual-stat-badge">
+                  <strong>92%</strong>
+                  <small>Overall Accuracy</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div>
+                <h3 class="project-title">Emotion Detection System</h3>
+                <p class="project-subtitle">Real-time facial expression recognition across Happy, Sad, Angry, Neutral, and Fear.</p>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Developed a real-time emotion detection system using a live webcam to recognize facial expressions.</li>
+                <li>Built a hybrid CNN–RNN model trained on the FER2013 dataset to improve accuracy across continuous video streams.</li>
+                <li>Integrated OpenCV for face detection and real-time prediction, achieving up to 92% overall accuracy.</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">TensorFlow</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">CNN</span>
+                <span class="tag">RNN</span>
+                <span class="tag">FER2013</span>
+              </div>
+
+              <div class="project-footer">
+                <button class="btn btn-primary btn-sm" data-open-modal="emotion-modal">
+                  Launch Live Studio
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </button>
+                <a href="https://github.com/SuriBabu87" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub Profile</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: CurioQuiz -->
+          <article class="project-card reveal">
+            <div class="project-visual curio">
+              <div class="visual-top">
+                <span class="live-badge">● Working In-Browser NLP Tool</span>
+                <span class="project-index">PROJECT 02</span>
+              </div>
+              <div class="visual-preview">
+                <div class="curio-preview-lines" aria-hidden="true">
+                  <div class="curio-line highlight"></div>
+                  <div class="curio-line"></div>
+                  <div class="curio-line answer"></div>
+                  <div class="curio-line" style="width:52%"></div>
+                </div>
+                <div class="visual-stat-badge">
+                  <strong>200%</strong>
+                  <small>Efficiency Gain</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div>
+                <h3 class="project-title">CurioQuiz — Automatic MCQ Generator</h3>
+                <p class="project-subtitle">AI-powered NLP tool transforming article and lecture text into quiz questions automatically.</p>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Developed an AI tool that automatically generates MCQs from article and lecture text using NLP.</li>
+                <li>Implemented keyword/keyphrase extraction, distractor generation, and question framing with 90% relevance.</li>
+                <li>Increased content-generation efficiency for educators by 200%.</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">NLP</span>
+                <span class="tag">NLTK</span>
+                <span class="tag">spaCy</span>
+                <span class="tag">Keyphrase Extraction</span>
+              </div>
+
+              <div class="project-footer">
+                <button class="btn btn-primary btn-sm" data-open-modal="curio-modal">
+                  Try MCQ Generator
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </button>
+                <a href="https://github.com/SuriBabu87" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub Profile</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 · Skills Explorer</span>
+          <h2 class="section-title">Filterable technical stack &amp; core strengths.</h2>
+          <p class="section-desc">Search or filter by category — click any skill to see where I applied it in projects, certifications, or workshops.</p>
+        </div>
+
+        <div class="skills-toolbar reveal">
+          <div class="filter-tabs" role="tablist" aria-label="Skill category filter">
+            <button class="filter-btn active" data-skill-filter="All">All (18)</button>
+            <button class="filter-btn" data-skill-filter="Languages">Languages</button>
+            <button class="filter-btn" data-skill-filter="Web Dev">Web Dev</button>
+            <button class="filter-btn" data-skill-filter="Databases">Databases</button>
+            <button class="filter-btn" data-skill-filter="Tools">Tools</button>
+            <button class="filter-btn" data-skill-filter="Soft Skills">Soft Skills</button>
+          </div>
+          <label class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="skill-search" placeholder="Search skills..." aria-label="Search skills" />
+          </label>
+        </div>
+
+        <div class="skills-grid reveal" id="skills-grid"></div>
+
+        <div class="skill-detail-banner" id="skill-detail-banner" role="status">
+          <div class="skill-detail-text">
+            <strong id="skill-detail-title"></strong>
+            <p id="skill-detail-desc"></p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="skill-detail-close">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education, Internship, Certifications & Workshops -->
+    <section id="credentials" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 · Experience &amp; Credentials</span>
+          <h2 class="section-title">Education, internship, certifications &amp; workshops.</h2>
+          <p class="section-desc">Switch tabs to browse each milestone — click any certification or workshop card to inspect the topics covered.</p>
+        </div>
+
+        <div class="cred-tabs reveal" role="tablist" aria-label="Credentials section">
+          <button class="cred-tab active" data-cred-tab="education">Education</button>
+          <button class="cred-tab" data-cred-tab="internship">Internship</button>
+          <button class="cred-tab" data-cred-tab="certifications">Certifications (3)</button>
+          <button class="cred-tab" data-cred-tab="workshops">Workshops (3)</button>
+        </div>
+
+        <div id="cred-panel" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 · Contact</span>
+          <h2 class="section-title">Let’s connect &amp; build something impactful.</h2>
+          <p class="section-desc">Available for internships, collaborative projects, and entry-level opportunities in Machine Learning and Software Development.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card reveal">
+            <h3>Direct Channels</h3>
+            <p style="color:var(--text-secondary);font-size:0.93rem;">Click any action to open directly or copy to your clipboard with instant confirmation.</p>
+
+            <div class="contact-links">
+              <div class="contact-row">
+                <div class="contact-row-main">
+                  <span class="contact-row-label">Email</span>
+                  <span class="contact-row-value">suri.23761a4229@gmail.com</span>
+                </div>
+                <div class="contact-row-actions">
+                  <button class="btn btn-ghost btn-sm" data-copy="suri.23761a4229@gmail.com" data-label="Email">Copy</button>
+                  <a class="btn btn-primary btn-sm" href="mailto:suri.23761a4229@gmail.com">Mail</a>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-row-main">
+                  <span class="contact-row-label">Phone</span>
+                  <span class="contact-row-value">+91 9949910882</span>
+                </div>
+                <div class="contact-row-actions">
+                  <button class="btn btn-ghost btn-sm" data-copy="+91 9949910882" data-label="Phone">Copy</button>
+                  <a class="btn btn-secondary btn-sm" href="tel:+919949910882">Call</a>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-row-main">
+                  <span class="contact-row-label">GitHub</span>
+                  <span class="contact-row-value">github.com/SuriBabu87</span>
+                </div>
+                <div class="contact-row-actions">
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/SuriBabu87" target="_blank" rel="noopener noreferrer">Open</a>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-row-main">
+                  <span class="contact-row-label">LinkedIn</span>
+                  <span class="contact-row-value">SuriBabu Manikala</span>
+                </div>
+                <div class="contact-row-actions">
+                  <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/search/results/all/?keywords=SuriBabu%20Manikala" target="_blank" rel="noopener noreferrer">Find</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3>Send a Message</h3>
+            <form id="contact-form" class="form-grid" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="c-name">Your Name</label>
+                  <input type="text" id="c-name" name="name" placeholder="e.g. Recruiter / Teammate" required />
+                  <span class="field-error" id="err-name"></span>
+                </div>
+                <div class="field">
+                  <label for="c-email">Your Email</label>
+                  <input type="email" id="c-email" name="email" placeholder="you@company.com" required />
+                  <span class="field-error" id="err-email"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="c-subject">Topic</label>
+                <select id="c-subject" name="subject">
+                  <option value="Internship Opportunity">Internship Opportunity</option>
+                  <option value="ML / NLP Project Collaboration">ML / NLP Project Collaboration</option>
+                  <option value="Full-Stack Development Role">Full-Stack Development Role</option>
+                  <option value="General Hello">General Hello</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="c-message">Message <span id="char-count" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted)">0 / 600</span></label>
+                <textarea id="c-message" name="message" maxlength="600" placeholder="Hi Suri Babu, I saw your Emotion Detection and CurioQuiz projects..." required></textarea>
+                <span class="field-error" id="err-message"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Open Email Draft</button>
+                <button type="button" class="btn btn-secondary" id="copy-message-btn">Copy Message</button>
+                <button type="button" class="btn btn-ghost" id="clear-form-btn">Clear</button>
+              </div>
+              <p class="form-note">Drafts auto-save locally in your browser. Submitting launches your mail client pre-addressed to <code>suri.23761a4229@gmail.com</code>.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year">2026</span> Suri Babu Manikala · Built with HTML, CSS &amp; JavaScript.</div>
+      <div class="footer-links">
+        <button id="footer-resume-btn">Printable Resume</button>
+        <button id="footer-cmd-btn">Command Palette (Ctrl+K)</button>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. Emotion Detection Studio Modal -->
+  <div class="modal-backdrop" id="emotion-modal" role="dialog" aria-modal="true" aria-labelledby="emotion-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3 id="emotion-modal-title">Emotion Detection System — Live Studio</h3>
+          <p>Python · TensorFlow · OpenCV · CNN–RNN · FER2013 (up to 92% accuracy)</p>
+        </div>
+        <button class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="demo-disclaimer">
+          <strong>Frontend Preview Note:</strong> Your real TensorFlow CNN–RNN model runs in Python/OpenCV. In the browser, you can turn on your live webcam stream or click any expression below to preview real-time face-box tracking and confidence visualization (simulated predictions).
+        </div>
+
+        <div class="emotion-studio">
+          <div>
+            <div class="camera-stage" id="camera-stage">
+              <video id="webcam-video" autoplay playsinline muted></video>
+              <div class="sim-face" id="sim-face">
+                <div class="sim-emoji" id="sim-emoji">😊</div>
+                <span style="font-family:var(--font-mono);font-size:0.78rem">Interactive Preview Mode</span>
+              </div>
+              <div class="bbox-overlay">
+                <span class="bbox-label" id="bbox-label">HAPPY · 92.4%</span>
+              </div>
+              <div class="stage-hud">
+                <span id="hud-mode">SOURCE: SIMULATOR</span>
+                <span id="hud-fps">FPS: 30</span>
+              </div>
+            </div>
+            <div class="emotion-controls">
+              <button class="btn btn-primary btn-sm" id="webcam-toggle-btn">Enable Live Webcam</button>
+              <button class="btn btn-ghost btn-sm" data-set-emotion="Happy">😊 Happy</button>
+              <button class="btn btn-ghost btn-sm" data-set-emotion="Sad">😢 Sad</button>
+              <button class="btn btn-ghost btn-sm" data-set-emotion="Angry">😠 Angry</button>
+              <button class="btn btn-ghost btn-sm" data-set-emotion="Neutral">😐 Neutral</button>
+              <button class="btn btn-ghost btn-sm" data-set-emotion="Fear">😨 Fear</button>
+            </div>
+          </div>
+
+          <div class="emotion-readout">
+            <h4 style="font-family:var(--font-display);font-size:1.05rem;">Predicted Emotion Probabilities</h4>
+            <div class="confidence-list" id="confidence-list"></div>
+            <button class="btn btn-secondary btn-sm" id="auto-cycle-btn">Pause Live Fluctuation</button>
+          </div>
+        </div>
+
+        <div class="pipeline-strip">
+          <div class="pipe-step"><strong>01 · CAPTURE</strong><span>OpenCV Live Frame</span></div>
+          <div class="pipe-step"><strong>02 · DETECT</strong><span>Face ROI Cropping</span></div>
+          <div class="pipe-step"><strong>03 · EXTRACT</strong><span>CNN Spatial Features</span></div>
+          <div class="pipe-step"><strong>04 · CLASSIFY</strong><span>RNN Temporal Softmax</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CurioQuiz Working MCQ Generator Modal -->
+  <div class="modal-backdrop" id="curio-modal" role="dialog" aria-modal="true" aria-labelledby="curio-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3 id="curio-modal-title">CurioQuiz — Live Automatic MCQ Generator</h3>
+          <p>Paste any article or lecture text to generate &amp; take an interactive quiz right in your browser</p>
+        </div>
+        <button class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="sample-row">
+          <span>Quick samples:</span>
+          <button class="btn btn-ghost btn-sm" data-sample="ml">Machine Learning</button>
+          <button class="btn btn-ghost btn-sm" data-sample="os">Operating Systems</button>
+          <button class="btn btn-ghost btn-sm" data-sample="java">Java OOP</button>
+        </div>
+
+        <div class="field">
+          <label for="curio-input">Lecture / Article Text</label>
+          <textarea id="curio-input" style="min-height:130px" placeholder="Paste lecture notes, textbook paragraphs, or load a quick sample above..."></textarea>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button class="btn btn-primary" id="generate-mcq-btn">Generate Interactive MCQs</button>
+          <button class="btn btn-secondary btn-sm" id="copy-quiz-json-btn" disabled>Copy Quiz JSON</button>
+          <button class="btn btn-ghost btn-sm" id="reset-quiz-btn" disabled>Reset Answers</button>
+        </div>
+
+        <div class="quiz-output" id="quiz-output"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Credential Detail Modal -->
+  <div class="modal-backdrop" id="cred-modal" role="dialog" aria-modal="true" aria-labelledby="cred-modal-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3 id="cred-modal-title">Credential Details</h3>
+          <p id="cred-modal-sub"></p>
+        </div>
+        <button class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="cred-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 4. Printable Resume Modal -->
+  <div class="modal-backdrop" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3 id="resume-modal-title">Interactive Resume Preview</h3>
+          <p>Print or Save as PDF directly from your browser</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-primary btn-sm" id="print-resume-btn">Print / Save PDF</button>
+          <button class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="resume-sheet">
+          <h2>SURI BABU MANIKALA</h2>
+          <div class="resume-contact-line">
+            suri.23761a4229@gmail.com · +91 9949910882 · LinkedIn: SuriBabu Manikala · GitHub: SuriBabu87
+          </div>
+
+          <div class="resume-sec">
+            <h4>Career Objective</h4>
+            <p>To obtain a challenging position at a recognised firm where I may grow my knowledge, abilities, and learnings. Find a responsible job opportunity where I can put my learning and skills to good use while contributing to the company’s success.</p>
+          </div>
+
+          <div class="resume-sec">
+            <h4>Education</h4>
+            <div class="resume-row"><strong>Lakireddy Balireddy College of Engineering, Mylavaram</strong><span>2023 – 2027</span></div>
+            <p style="margin-bottom:6px">B.Tech in Machine Learning, CGPA: 7.87</p>
+            <div class="resume-row"><strong>Vikas Junior College, Jangareddygudem</strong><span>2021 – 2023</span></div>
+            <p style="margin-bottom:6px">Intermediate, Percentage: 90.5%</p>
+            <div class="resume-row"><strong>Kids E.M School, Jangareddygudem</strong><span>2020 – 2021</span></div>
+            <p>SSC, Percentage: 87.5%</p>
+          </div>
+
+          <div class="resume-sec">
+            <h4>Skills</h4>
+            <p><strong>Programming Languages:</strong> Python, Java, C</p>
+            <p><strong>Web Development:</strong> HTML, CSS, JavaScript, React, Node.js, Express.js</p>
+            <p><strong>Databases:</strong> MySQL, MongoDB</p>
+            <p><strong>Tools:</strong> GitHub, Git, VS Code, Jupyter Notebook</p>
+            <p><strong>Soft Skills:</strong> Time Management, Teamwork, Leadership</p>
+          </div>
+
+          <div class="resume-sec">
+            <h4>Projects</h4>
+            <p><strong>Emotion Detection System</strong> — Python, TensorFlow, OpenCV, CNN, RNN</p>
+            <ul style="margin-bottom:8px">
+              <li>Developed a real-time emotion detection system using a live webcam to recognize facial expressions (Happy, Sad, Angry, Neutral, Fear).</li>
+              <li>Built a hybrid CNN–RNN model trained on the FER2013 dataset to improve emotion recognition accuracy from continuous video streams.</li>
+              <li>Integrated OpenCV for face detection and real-time emotion prediction, achieving overall accuracy up to 92%.</li>
+            </ul>
+            <p><strong>CurioQuiz — Automatic MCQ Generator</strong> — Python, NLP, NLTK / spaCy</p>
+            <ul>
+              <li>Developed an AI tool that automatically generates MCQs from article and lecture text using NLP.</li>
+              <li>Implemented keyword/keyphrase extraction, distractor generation, and question framing with 90% relevance.</li>
+              <li>Increased content-generation efficiency for educators by 200%.</li>
+            </ul>
+          </div>
+
+          <div class="resume-sec">
+            <h4>Internships</h4>
+            <ul>
+              <li><strong>Machine Learning Virtual Intern – SkillDzire (May 2025 – Jun 2025):</strong> Completed a short-term internship in Machine Learning, gaining hands-on experience in data preprocessing, model development, and fundamental ML concepts.</li>
+            </ul>
+          </div>
+
+          <div class="resume-sec">
+            <h4>Certifications and Achievements</h4>
+            <ul>
+              <li><strong>Java Programming Certification – Infosys Springboard:</strong> Java fundamentals, object-oriented programming concepts, and application development.</li>
+              <li><strong>Operating Systems Certification – Infosys Springboard:</strong> Process management, memory management, scheduling, and file systems.</li>
+              <li><strong>Python Programming Certification – Infosys Springboard:</strong> Python fundamentals, programming concepts, problem-solving, and application development.</li>
+            </ul>
+          </div>
+
+          <div class="resume-sec">
+            <h4>Activities</h4>
+            <ul>
+              <li>Participated in a 1-Week Internet of Things (IoT) Workshop.</li>
+              <li>Participated in a 1-Week Linux Workshop.</li>
+              <li>Participated in a Full Stack Development (FSD) Workshop.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Command Palette Modal -->
+  <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal modal-sm">
+      <div class="cmd-input-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmd-input" placeholder="Type a command or jump to section..." autocomplete="off" />
+        <button class="kbd-hint" data-close-modal>ESC</button>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
